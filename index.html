@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Page Snippet Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Project Page Snippet Generator</h1>
+      <p>Fill in the fields below to generate a WordPress project page HTML snippet.</p>
+    </header>
+
+    <form id="snippet-form" novalidate>
+      <section class="form-section">
+        <h2>Header</h2>
+        <label for="project_title">Project title</label>
+        <input type="text" id="project_title" name="project_title" placeholder="Individual Project Template">
+        <p class="hint">Use <code>&lt;br&gt;</code> in the title to wrap onto multiple lines.</p>
+
+        <label for="project_description">Description</label>
+        <input type="text" id="project_description" name="project_description" placeholder="This is the template for new projects.">
+      </section>
+
+      <section class="form-section">
+        <h2>Main content</h2>
+        <label for="background">Background</label>
+        <textarea id="background" name="background" rows="5" placeholder="Background paragraph(s)..."></textarea>
+
+        <label for="objective">Objective</label>
+        <textarea id="objective" name="objective" rows="5" placeholder="Objective paragraph(s)..."></textarea>
+      </section>
+
+      <section class="form-section">
+        <h2>Details sidebar</h2>
+        <label for="project_status">Project status</label>
+        <input type="text" id="project_status" name="project_status" placeholder="Active">
+
+        <label for="project_type">Type of project</label>
+        <input type="text" id="project_type" name="project_type" placeholder="Teaching/Learning">
+
+        <div class="field-row">
+          <div>
+            <label for="timeline_start">Timeline start</label>
+            <input type="text" id="timeline_start" name="timeline_start" placeholder="Jan 2024">
+          </div>
+          <div>
+            <label for="timeline_end">Timeline end</label>
+            <input type="text" id="timeline_end" name="timeline_end" placeholder="Dec 2024">
+          </div>
+        </div>
+
+        <label for="documentation_url">Documentation URL</label>
+        <input type="url" id="documentation_url" name="documentation_url" placeholder="https://example.com/docs">
+      </section>
+
+      <section class="form-section">
+        <h2>The team</h2>
+        <div class="team-group" data-team="principal_investigators">
+          <label>Principal Investigator(s)</label>
+          <div class="team-list"></div>
+          <button type="button" class="btn btn-secondary add-member">Add PI</button>
+        </div>
+
+        <div class="team-group" data-team="student_team">
+          <label>Student Team</label>
+          <div class="team-list"></div>
+          <button type="button" class="btn btn-secondary add-member">Add student</button>
+        </div>
+
+        <div class="team-group" data-team="staff">
+          <label>Staff</label>
+          <div class="team-list"></div>
+          <button type="button" class="btn btn-secondary add-member">Add staff member</button>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Generate snippet</button>
+        <button type="reset" class="btn btn-secondary">Reset form</button>
+      </div>
+    </form>
+
+    <section class="output-section" id="output-section" hidden>
+      <div class="output-header">
+        <h2>Generated snippet</h2>
+        <button type="button" id="copy-btn" class="btn btn-primary">Copy to clipboard</button>
+      </div>
+      <textarea id="output" readonly rows="24" spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
