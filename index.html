@@ -31,6 +31,15 @@
 
         <label for="objective">Objective</label>
         <textarea id="objective" name="objective" rows="5" placeholder="Objective paragraph(s)..."></textarea>
+
+        <label for="format">Format</label>
+        <textarea id="format" name="format" rows="4" placeholder="Delivery platforms and format..."></textarea>
+
+        <div class="team-group" data-team="features">
+          <label>Features</label>
+          <div class="team-list"></div>
+          <button type="button" class="btn btn-secondary add-member">Add feature</button>
+        </div>
       </section>
 
       <section class="form-section">
@@ -41,19 +50,25 @@
         <label for="project_type">Type of project</label>
         <input type="text" id="project_type" name="project_type" placeholder="Teaching/Learning">
 
+        <label for="platform">Platform</label>
+        <input type="text" id="platform" name="platform" placeholder="Windows, Oculus Quest">
+
         <div class="field-row">
           <div>
             <label for="timeline_start">Timeline start</label>
-            <input type="text" id="timeline_start" name="timeline_start" placeholder="Jan 2024">
+            <input type="text" id="timeline_start" name="timeline_start" placeholder="January 2020">
           </div>
           <div>
             <label for="timeline_end">Timeline end</label>
-            <input type="text" id="timeline_end" name="timeline_end" placeholder="Dec 2024">
+            <input type="text" id="timeline_end" name="timeline_end" placeholder="Present">
           </div>
         </div>
 
+        <label for="github_url">GitHub URL</label>
+        <input type="url" id="github_url" name="github_url" placeholder="https://github.com/org/repo">
+
         <label for="documentation_url">Documentation URL</label>
-        <input type="url" id="documentation_url" name="documentation_url" placeholder="https://example.com/docs">
+        <input type="url" id="documentation_url" name="documentation_url" placeholder="https://wiki.example.com/docs">
       </section>
 
       <section class="form-section">
@@ -64,16 +79,28 @@
           <button type="button" class="btn btn-secondary add-member">Add PI</button>
         </div>
 
-        <div class="team-group" data-team="student_team">
-          <label>Student Team</label>
+        <div class="team-group" data-team="students">
+          <label>Students</label>
           <div class="team-list"></div>
           <button type="button" class="btn btn-secondary add-member">Add student</button>
         </div>
 
-        <div class="team-group" data-team="staff">
-          <label>Staff</label>
+        <div class="team-group" data-team="student_volunteers">
+          <label>Student Volunteers</label>
           <div class="team-list"></div>
-          <button type="button" class="btn btn-secondary add-member">Add staff member</button>
+          <button type="button" class="btn btn-secondary add-member">Add volunteer</button>
+        </div>
+
+        <div class="team-group" data-team="staff_developer">
+          <label>Staff Developer</label>
+          <div class="team-list"></div>
+          <button type="button" class="btn btn-secondary add-member">Add staff developer</button>
+        </div>
+
+        <div class="team-group" data-team="past_team_members">
+          <label>Past Team Members</label>
+          <div class="team-list"></div>
+          <button type="button" class="btn btn-secondary add-member">Add past member</button>
         </div>
       </section>
 
@@ -88,7 +115,7 @@
         <h2>Generated snippet</h2>
         <button type="button" id="copy-btn" class="btn btn-primary">Copy to clipboard</button>
       </div>
-      <textarea id="output" readonly rows="24" spellcheck="false"></textarea>
+      <textarea id="output" readonly rows="32" spellcheck="false"></textarea>
     </section>
   </main>
 

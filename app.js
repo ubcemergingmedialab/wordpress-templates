@@ -15,13 +15,23 @@ function escapeAttr(text) {
   return escapeHtml(text).replace(/'/g, '&#39;');
 }
 
-function buildTeamList(members) {
-  const items = members.map((name) => name.trim()).filter(Boolean);
-  const listItems = items.length
-    ? items.map((name) => `    <li>${escapeHtml(name)}</li>`).join('\n')
+function buildListItems(items) {
+  const filtered = items.map((item) => item.trim()).filter(Boolean);
+  return filtered.length
+    ? filtered.map((item) => `    <li>${escapeHtml(item)}</li>`).join('\n')
     : '    <li></li>';
+}
 
-  return `<ul> \n${listItems}\n    </ul>`;
+function buildTeamList(members) {
+  return `<ul> \n${buildListItems(members)}\n    </ul>`;
+}
+
+function buildExternalLink(url, label) {
+  if (!url.trim()) {
+    return '';
+  }
+
+  return `<a href="${escapeAttr(url)}" target="_blank" rel="noopener">${label}</a> \n    `;
 }
 
 function generateSnippet(data) {
@@ -29,11 +39,15 @@ function generateSnippet(data) {
   const description = data.project_description || 'This is the template for new projects.';
   const background = escapeHtml(data.background || '').trim();
   const objective = escapeHtml(data.objective || '').trim();
+  const format = escapeHtml(data.format || '').trim();
   const status = escapeHtml(data.project_status || 'Active');
   const projectType = escapeHtml(data.project_type || 'Teaching/Learning');
+  const platform = escapeHtml(data.platform || '');
   const timelineStart = escapeHtml(data.timeline_start || 'DATE 1');
   const timelineEnd = escapeHtml(data.timeline_end || 'DATE 2');
-  const docUrl = escapeAttr(data.documentation_url || '');
+  const githubLink = buildExternalLink(data.github_url || '', 'Source code on GitHub');
+  const documentationLink = buildExternalLink(data.documentation_url || '', 'Documentation');
+  const linksBlock = [githubLink, documentationLink].filter(Boolean).join('');
 
   return `<header class="project-header"> 
     <div class="featured-region__gradient"></div> 
@@ -52,24 +66,34 @@ function generateSnippet(data) {
     ${background}
     <h2>Objective</h2> 
     ${objective}
-    [/column] 
+    <h2>Format</h2> 
+    ${format}
+    <h2>Features</h2> 
+    <ul> 
+${buildListItems(data.features)}
+    </ul>[/column] 
     [column size=4] 
     <div class="sidebar_blue"> 
     <h3>Details</h3> 
     <strong>Project status: ${status}</strong> 
     Type of project: ${projectType} 
-    Timeline: ${timelineStart} - ${timelineEnd}
-    <a href="${docUrl}" >Documentation</a> 
+    Platform: ${platform} 
+    Timeline: ${timelineStart} - ${timelineEnd} 
     
-    </div> 
+    ${linksBlock}</div> 
     <h3>The Team</h3> 
     <strong>Principal Investigator(s)</strong> 
     ${buildTeamList(data.principal_investigators)}
-    <strong>Student Team</strong> 
-    ${buildTeamList(data.student_team)}
-    <strong>Staff</strong> 
-    ${buildTeamList(data.staff)} 
-    `;
+    <strong>Students</strong> 
+    ${buildTeamList(data.students)}
+    <strong>Student Volunteers</strong> 
+    ${buildTeamList(data.student_volunteers)}
+    <strong>Staff Developer</strong> 
+    ${buildTeamList(data.staff_developer)}
+    <strong>Past Team Members</strong> 
+    ${buildTeamList(data.past_team_members)}
+    [/column] 
+    [column size=12] [/column] `;
 }
 
 function createTeamItem(value = '') {
@@ -113,14 +137,20 @@ function collectFormData() {
     project_description: form.project_description.value,
     background: form.background.value,
     objective: form.objective.value,
+    format: form.format.value,
     project_status: form.project_status.value,
     project_type: form.project_type.value,
+    platform: form.platform.value,
     timeline_start: form.timeline_start.value,
     timeline_end: form.timeline_end.value,
+    github_url: form.github_url.value,
     documentation_url: form.documentation_url.value,
+    features: getTeamMembers(document.querySelector('[data-team="features"]')),
     principal_investigators: getTeamMembers(document.querySelector('[data-team="principal_investigators"]')),
-    student_team: getTeamMembers(document.querySelector('[data-team="student_team"]')),
-    staff: getTeamMembers(document.querySelector('[data-team="staff"]')),
+    students: getTeamMembers(document.querySelector('[data-team="students"]')),
+    student_volunteers: getTeamMembers(document.querySelector('[data-team="student_volunteers"]')),
+    staff_developer: getTeamMembers(document.querySelector('[data-team="staff_developer"]')),
+    past_team_members: getTeamMembers(document.querySelector('[data-team="past_team_members"]')),
   };
 }
 
