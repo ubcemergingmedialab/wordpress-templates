@@ -32,13 +32,15 @@
         <label for="objective">Objective</label>
         <textarea id="objective" name="objective" rows="5" placeholder="Objective paragraph(s)..."></textarea>
 
-        <label for="format">Format</label>
+        <label for="format">Format <span class="optional">(optional)</span></label>
         <textarea id="format" name="format" rows="4" placeholder="Delivery platforms and format..."></textarea>
+        <p class="hint">Leave blank to omit the Format section from the snippet.</p>
 
         <div class="team-group" data-team="features">
-          <label>Features</label>
+          <label>Features <span class="optional">(optional)</span></label>
           <div class="team-list"></div>
           <button type="button" class="btn btn-secondary add-member">Add feature</button>
+          <p class="hint">Leave blank to omit the Features section from the snippet.</p>
         </div>
       </section>
 
@@ -50,8 +52,9 @@
         <label for="project_type">Type of project</label>
         <input type="text" id="project_type" name="project_type" placeholder="Teaching/Learning">
 
-        <label for="platform">Platform</label>
+        <label for="platform">Platform <span class="optional">(optional)</span></label>
         <input type="text" id="platform" name="platform" placeholder="Windows, Oculus Quest">
+        <p class="hint">Leave blank to omit the Platform line from the snippet.</p>
 
         <div class="field-row">
           <div>
@@ -80,27 +83,15 @@
         </div>
 
         <div class="team-group" data-team="students">
-          <label>Students</label>
+          <label>Student Team</label>
           <div class="team-list"></div>
           <button type="button" class="btn btn-secondary add-member">Add student</button>
         </div>
 
-        <div class="team-group" data-team="student_volunteers">
-          <label>Student Volunteers</label>
+        <div class="team-group" data-team="staff">
+          <label>Staff</label>
           <div class="team-list"></div>
-          <button type="button" class="btn btn-secondary add-member">Add volunteer</button>
-        </div>
-
-        <div class="team-group" data-team="staff_developer">
-          <label>Staff Developer</label>
-          <div class="team-list"></div>
-          <button type="button" class="btn btn-secondary add-member">Add staff developer</button>
-        </div>
-
-        <div class="team-group" data-team="past_team_members">
-          <label>Past Team Members</label>
-          <div class="team-list"></div>
-          <button type="button" class="btn btn-secondary add-member">Add past member</button>
+          <button type="button" class="btn btn-secondary add-member">Add staff member</button>
         </div>
       </section>
 
@@ -117,6 +108,11 @@
       </div>
       <textarea id="output" readonly rows="32" spellcheck="false"></textarea>
     </section>
+
+    <footer class="page-footer">
+      <p>Copy the project page CSS for use in WordPress or elsewhere.</p>
+      <button type="button" id="copy-css-btn" class="btn btn-secondary">Copy project page CSS</button>
+    </footer>
   </main>
 
   <script src="app.js"></script>
